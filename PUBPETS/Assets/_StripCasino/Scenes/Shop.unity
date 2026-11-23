@@ -9498,7 +9498,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 783367044}
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6409733, y: 1.6409733, z: 1.6409733}
   m_ConstrainProportionsScale: 0
@@ -9507,10 +9507,10 @@ RectTransform:
   - {fileID: 892139900}
   - {fileID: 341378876}
   m_Father: {fileID: 1151920978}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 229, y: -0.9}
+  m_AnchoredPosition: {x: 491.555728, y: -0.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!1 &785949578
@@ -9739,7 +9739,7 @@ MonoBehaviour:
   J: "\u5360\u3044\u6C34\u6676 \u2192 \u5973\u30C7\u30A3\u30FC\u30E9\u30FC\u306E\u7A74\u672D\u3068
     \u5C71\u672D\u306E1\u679A\u76EE\u30FB2\u679A\u76EE\u3092\u78BA\u8A8D"
   C_1: "\u5360\u535C\u6C34\u6676 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u76D6\u724C\uFF0C\u724C\u5E93\u7B2C\u4E00\u7B2C\u4E8C\u5F20\u724C"
-  C_2: "\u5360\u535C\u6C34\u6676 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u84CB\u724C\uFF0C\u724C\u5EAB\u7B2C\u4E00\u7B2C\u4E8C\u5F35\u724C"
+  C_2: "\u5360\u535C\u6C34\u6676 \u2192 \u67E5\u770B\u8377\u5B98\u84CB\u724C\u8207\u724C\u5EAB\u9802\u5169\u5F35\u724C"
   E: "Divination Crystal \u2192 Peek at female dealer's hole card, deck's 1st and
     2nd card"
   K: "\uC810\uC220 \uC218\uC815 \u2192 \uC5EC\uC131 \uB51C\uB7EC\uC758 \uD640\uCE74\uB4DC\uC640
@@ -10043,12 +10043,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc3d6029411081445a7812583cca3863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  J: "\u5747\u8861\u306E\u30D0\u30C3\u30B8 \u2192 \u3042\u306A\u305F\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
-  C_1: "\u5747\u8861\u5FBD\u7AE0 \u2192 \u4F7F\u4F60\u7684\u70B9\u6570\u548C\u5973\u8377\u5B98\u76F8\u540C"
-  C_2: "\u5747\u8861\u5FBD\u7AE0 \u2192 \u4F7F\u4F60\u7684\u9EDE\u6578\u548C\u5973\u8377\u5B98\u76F8\u540C"
-  E: "Balance Badge \u2192 Makes your points equal to the dealer\u2019s"
-  K: "\uADE0\uD615 \uBC30\uC9C0 \u2192 \uB2F9\uC2E0\uC758 \uC810\uC218\uB97C \uB51C\uB7EC\uC640
-    \uB3D9\uC77C\uD558\uAC8C \uB9CC\uB4E0\uB2E4"
+  J: "\u5747\u8861\u306E\u30D0\u30C3\u30B8\n\u7CBE\u7B97\u6642\uFF1A\u81EA\u5206\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
+  C_1: "\u5747\u8861\u5FBD\u7AE0\n\u7ED3\u7B97\u65F6\uFF1A\u4F60\u7684\u70B9\u6570\u53D8\u4E3A\u4E0E\u8377\u5B98\u76F8\u540C"
+  C_2: "\u5747\u8861\u5FBD\u7AE0\n\u7D50\u7B97\u6642\uFF1A\u4F60\u7684\u9EDE\u6578\u8B8A\u70BA\u8207\u8377\u5B98\u76F8\u540C"
+  E: "Balance Badge\nAt settlement: Match the dealer\u2019s total."
+  K: "\uADE0\uD615 \uBC30\uC9C0\n\uC815\uC0B0 \uC2DC: \uB0B4 \uC810\uC218\uB97C \uB51C\uB7EC\uC640 \uAC19\uAC8C \uBCC0\uACBD"
   isTyped: 0
 --- !u!114 &809371432
 MonoBehaviour:
@@ -10089,16 +10088,16 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 20
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 2
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 16
+    m_MaxSize: 20
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5747\u8861\u306E\u30D0\u30C3\u30B8 \u2192 \u3042\u306A\u305F\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
+  m_Text: "\u5747\u8861\u306E\u30D0\u30C3\u30B8\n\u7CBE\u7B97\u6642\uFF1A\u81EA\u5206\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
 --- !u!222 &809371434
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10219,7 +10218,7 @@ MonoBehaviour:
   J: "\u5360\u3044\u6C34\u6676 \u2192 \u5973\u30C7\u30A3\u30FC\u30E9\u30FC\u306E\u7A74\u672D\u3068
     \u5C71\u672D\u306E1\u679A\u76EE\u30FB2\u679A\u76EE\u3092\u78BA\u8A8D"
   C_1: "\u5360\u535C\u6C34\u6676 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u76D6\u724C\uFF0C\u724C\u5E93\u7B2C\u4E00\u7B2C\u4E8C\u5F20\u724C"
-  C_2: "\u5360\u535C\u6C34\u6676 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u84CB\u724C\uFF0C\u724C\u5EAB\u7B2C\u4E00\u7B2C\u4E8C\u5F35\u724C"
+  C_2: "\u5360\u535C\u6C34\u6676 \u2192 \u67E5\u770B\u8377\u5B98\u84CB\u724C\u8207\u724C\u5EAB\u9802\u5169\u5F35\u724C"
   E: "Divination Crystal \u2192 Peek at female dealer's hole card, deck's 1st and
     2nd card"
   K: "\uC810\uC220 \uC218\uC815 \u2192 \uC5EC\uC131 \uB51C\uB7EC\uC758 \uD640\uCE74\uB4DC\uC640
@@ -10485,7 +10484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u900F\u8996\u306E\u85AC \u2192\u5C71\u672D\u306E1\u679A\u76EE\u30FB2\u679A\u76EE\u3092\u78BA\u8A8D"
   C_1: "\u900F\u89C6\u836F\u6C34 \u2192\u770B\u724C\u5E93\u7B2C\u4E00\u7B2C\u4E8C\u5F20\u724C"
-  C_2: "\u900F\u8996\u85E5\u6C34 \u2192 \u67E5\u770B\u724C\u5EAB\u7B2C\u4E00\u7B2C\u4E8C\u5F35\u724C"
+  C_2: "\u900F\u8996\u85E5\u6C34 \u2192 \u67E5\u770B\u724C\u5EAB\u9802\u5169\u5F35\u724C"
   E: "Clairvoyance Potion \u2192 Peek at deck's 1st and 2nd card"
   K: "\uD22C\uC2DC \uBB3C\uC57D \u2192 \uB371\uC758 1\uBC88\uC9F8, 2\uBC88\uC9F8
     \uCE74\uB4DC \uD655\uC778"
@@ -11197,12 +11196,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc3d6029411081445a7812583cca3863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  J: "\u5747\u8861\u306E\u30D0\u30C3\u30B8 \u2192 \u3042\u306A\u305F\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
-  C_1: "\u5747\u8861\u5FBD\u7AE0 \u2192 \u4F7F\u4F60\u7684\u70B9\u6570\u548C\u5973\u8377\u5B98\u76F8\u540C"
-  C_2: "\u5747\u8861\u5FBD\u7AE0 \u2192 \u4F7F\u4F60\u7684\u9EDE\u6578\u548C\u5973\u8377\u5B98\u76F8\u540C"
-  E: "Balance Badge \u2192 Makes your points equal to the dealer\u2019s"
-  K: "\uADE0\uD615 \uBC30\uC9C0 \u2192 \uB2F9\uC2E0\uC758 \uC810\uC218\uB97C \uB51C\uB7EC\uC640
-    \uB3D9\uC77C\uD558\uAC8C \uB9CC\uB4E0\uB2E4"
+  J: "\u5747\u8861\u306E\u30D0\u30C3\u30B8\n\u7CBE\u7B97\u6642\uFF1A\u81EA\u5206\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
+  C_1: "\u5747\u8861\u5FBD\u7AE0\n\u7ED3\u7B97\u65F6\uFF1A\u4F60\u7684\u70B9\u6570\u53D8\u4E3A\u4E0E\u8377\u5B98\u76F8\u540C"
+  C_2: "\u5747\u8861\u5FBD\u7AE0\n\u7D50\u7B97\u6642\uFF1A\u4F60\u7684\u9EDE\u6578\u8B8A\u70BA\u8207\u8377\u5B98\u76F8\u540C"
+  E: "Balance Badge\nAt settlement: Match the dealer\u2019s total."
+  K: "\uADE0\uD615 \uBC30\uC9C0\n\uC815\uC0B0 \uC2DC: \uB0B4 \uC810\uC218\uB97C \uB51C\uB7EC\uC640 \uAC19\uAC8C \uBCC0\uACBD"
   isTyped: 0
 --- !u!114 &922974173
 MonoBehaviour:
@@ -11243,16 +11241,16 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 20
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 2
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 16
+    m_MaxSize: 20
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u30D0\u30E9\u30F3\u30B9\u306E\u6756 \u2192 \u81EA\u5206\u306E\u70B9\u6570\u3092\u5973\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
+  m_Text: "\u5747\u8861\u306E\u30D0\u30C3\u30B8\n\u7CBE\u7B97\u6642\uFF1A\u81EA\u5206\u306E\u70B9\u6570\u3092\u30C7\u30A3\u30FC\u30E9\u30FC\u3068\u540C\u3058\u306B\u3059\u308B"
 --- !u!222 &922974175
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11764,7 +11762,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u9B54\u773C\u77F3 \u2192 \u5973\u30C7\u30A3\u30FC\u30E9\u30FC\u306E\u7A74\u672D\u3068\u5C71\u672D\u306E1\u679A\u76EE\u3092\u78BA\u8A8D"
   C_1: "\u9B54\u773C\u77F3 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u76D6\u724C\uFF0C\u724C\u5E93\u7B2C\u4E00\u5F20\u724C"
-  C_2: "\u9B54\u773C\u77F3 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u84CB\u724C\uFF0C\u724C\u5EAB\u7B2C\u4E00\u5F35\u724C"
+  C_2: "\u9B54\u773C\u77F3 \u2192 \u67E5\u770B\u8377\u5B98\u84CB\u724C\u8207\u724C\u5806\u9802\u724C"
   E: "Magic Eye Stone \u2192 Peek at female dealer's hole card and deck's 1st card"
   K: "\uB9C8\uC548\uC11D \u2192 \uC5EC\uC131 \uB51C\uB7EC\uC758 \uD640\uCE74\uB4DC\uC640
     \uB371\uC758 1\uBC88\uC9F8 \uCE74\uB4DC \uD655\uC778"
@@ -11990,12 +11988,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc3d6029411081445a7812583cca3863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  J: "\u738B\u5BA4\u5BB6\u7D0B \u2192 \u3053\u306E\u5C40\u52DD\u5229\u3067\u5831\u916C2\u500D"
-  C_1: "\u7687\u5BA4\u5BB6\u5FBD \u2192 \u8FD9\u5C40\u83B7\u80DC\u7684\u8BDD\u53CC\u500D\u5956\u52B1"
-  C_2: "\u7687\u5BA4\u5BB6\u5FBD \u2192 \u9019\u5C40\u7372\u52DD\u7684\u8A71\u96D9\u500D\u734E\u52F5"
-  E: "Royal Crest \u2192 Double reward if win this round"
-  K: "\uC655\uC2E4 \uBB38\uC7A5 \u2192 \uC774 \uD310 \uC2B9\uB9AC \uC2DC \uBCF4\uC0C1
-    2\uBC30"
+  J: "\u738B\u5BA4\u5BB6\u7D0B\n\u7CBE\u7B97\u6642\uFF1A\u3053\u306E\u5C40\u306E\u6255\u3044\u623B\u3057\u304C2\u500D"
+  C_1: "\u7687\u5BB6\u5BB6\u5FBD\n\u7ED3\u7B97\u65F6\uFF1A\u672C\u5C40\u6D3E\u5F69\u7FFB\u500D"
+  C_2: "\u7687\u5BB6\u5BB6\u5FBD\n\u7D50\u7B97\u6642\uFF1A\u672C\u5C40\u6D3E\u5F69\u91D1\u984D\u52A0\u500D"
+  E: "Royal Crest\nAt settlement: Double this round\u2019s payout."
+  K: "\uC655\uC2E4 \uBB38\uC7A5\n\uC815\uC0B0 \uC2DC: \uC774\uBC88 \uD310 \uC9C0\uAE09\uC561 2\uBC30"
   isTyped: 0
 --- !u!114 &977694060
 MonoBehaviour:
@@ -12036,16 +12033,16 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 20
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 2
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 16
+    m_MaxSize: 20
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u738B\u5BA4\u5BB6\u7D0B \u2192 \u3053\u306E\u5C40\u52DD\u5229\u3067\u5831\u916C2\u500D"
+  m_Text: "\u738B\u5BA4\u5BB6\u7D0B\n\u7CBE\u7B97\u6642\uFF1A\u3053\u306E\u5C40\u306E\u6255\u3044\u623B\u3057\u304C2\u500D"
 --- !u!222 &977694062
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13032,8 +13029,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   J: "\u52B9\u679C\u97F3"
-  C_1: "\u6548\u679C\u97F3"
-  C_2: "\u52B9\u679C\u97F3"
+  C_1: "\u97F3\u6548"
+  C_2: "\u97F3\u6548"
   E: Sound Effect
   K: "\uD6A8\uACFC\uC74C"
   isTyped: 0
@@ -17058,7 +17055,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u9B54\u773C\u77F3 \u2192 \u5973\u30C7\u30A3\u30FC\u30E9\u30FC\u306E\u7A74\u672D\u3068\u5C71\u672D\u306E1\u679A\u76EE\u3092\u78BA\u8A8D"
   C_1: "\u9B54\u773C\u77F3 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u76D6\u724C\uFF0C\u724C\u5E93\u7B2C\u4E00\u5F20\u724C"
-  C_2: "\u9B54\u773C\u77F3 \u2192 \u67E5\u770B\u5973\u8377\u5B98\u84CB\u724C\uFF0C\u724C\u5EAB\u7B2C\u4E00\u5F35\u724C"
+  C_2: "\u9B54\u773C\u77F3 \u2192 \u67E5\u770B\u8377\u5B98\u84CB\u724C\u8207\u724C\u5806\u9802\u724C"
   E: "Magic Eye Stone \u2192 Peek at female dealer's hole card and deck's 1st card"
   K: "\uB9C8\uC548\uC11D \u2192 \uC5EC\uC131 \uB51C\uB7EC\uC758 \uD640\uCE74\uB4DC\uC640
     \uB371\uC758 1\uBC88\uC9F8 \uCE74\uB4DC \uD655\uC778"
@@ -17578,7 +17575,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1388515134}
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6409733, y: 1.6409733, z: 1.6409733}
   m_ConstrainProportionsScale: 0
@@ -17587,10 +17584,10 @@ RectTransform:
   - {fileID: 271990497}
   - {fileID: 1014849511}
   m_Father: {fileID: 1536593462}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 229, y: -0.9}
+  m_AnchoredPosition: {x: 491.555728, y: -0.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1388515136
@@ -18249,12 +18246,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc3d6029411081445a7812583cca3863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  J: "\u738B\u5BA4\u5BB6\u7D0B \u2192 \u3053\u306E\u5C40\u52DD\u5229\u3067\u5831\u916C2\u500D"
-  C_1: "\u7687\u5BA4\u5BB6\u5FBD \u2192 \u8FD9\u5C40\u83B7\u80DC\u7684\u8BDD\u53CC\u500D\u5956\u52B1"
-  C_2: "\u7687\u5BA4\u5BB6\u5FBD \u2192 \u9019\u5C40\u7372\u52DD\u7684\u8A71\u96D9\u500D\u734E\u52F5"
-  E: "Royal Crest \u2192 Double reward if win this round"
-  K: "\uC655\uC2E4 \uBB38\uC7A5 \u2192 \uC774 \uD310 \uC2B9\uB9AC \uC2DC \uBCF4\uC0C1
-    2\uBC30"
+  J: "\u738B\u5BA4\u5BB6\u7D0B\n\u7CBE\u7B97\u6642\uFF1A\u3053\u306E\u5C40\u306E\u6255\u3044\u623B\u3057\u304C2\u500D"
+  C_1: "\u7687\u5BB6\u5BB6\u5FBD\n\u7ED3\u7B97\u65F6\uFF1A\u672C\u5C40\u6D3E\u5F69\u7FFB\u500D"
+  C_2: "\u7687\u5BB6\u5BB6\u5FBD\n\u7D50\u7B97\u6642\uFF1A\u672C\u5C40\u6D3E\u5F69\u91D1\u984D\u52A0\u500D"
+  E: "Royal Crest\nAt settlement: Double this round\u2019s payout."
+  K: "\uC655\uC2E4 \uBB38\uC7A5\n\uC815\uC0B0 \uC2DC: \uC774\uBC88 \uD310 \uC9C0\uAE09\uC561 2\uBC30"
   isTyped: 0
 --- !u!114 &1463093770
 MonoBehaviour:
@@ -18295,16 +18291,16 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 20
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 2
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 16
+    m_MaxSize: 20
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u738B\u5BA4\u5BB6\u7D0B \u2192 \u3053\u306E\u5C40\u52DD\u5229\u3067\u5831\u916C2\u500D"
+  m_Text: "\u738B\u5BA4\u5BB6\u7D0B\n\u7CBE\u7B97\u6642\uFF1A\u3053\u306E\u5C40\u306E\u6255\u3044\u623B\u3057\u304C2\u500D"
 --- !u!222 &1463093772
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18589,7 +18585,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1503157673}
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6409733, y: 1.6409733, z: 1.6409733}
   m_ConstrainProportionsScale: 0
@@ -18598,10 +18594,10 @@ RectTransform:
   - {fileID: 1913487799}
   - {fileID: 250375009}
   m_Father: {fileID: 1624172904}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 229, y: -0.9}
+  m_AnchoredPosition: {x: 491.555728, y: -0.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!1 &1504475348
@@ -21808,7 +21804,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u900F\u8996\u306E\u85AC \u2192\u5C71\u672D\u306E1\u679A\u76EE\u30FB2\u679A\u76EE\u3092\u78BA\u8A8D"
   C_1: "\u900F\u89C6\u836F\u6C34 \u2192\u770B\u724C\u5E93\u7B2C\u4E00\u7B2C\u4E8C\u5F20\u724C"
-  C_2: "\u900F\u8996\u85E5\u6C34 \u2192 \u67E5\u770B\u724C\u5EAB\u7B2C\u4E00\u7B2C\u4E8C\u5F35\u724C"
+  C_2: "\u900F\u8996\u85E5\u6C34 \u2192 \u67E5\u770B\u724C\u5EAB\u9802\u5169\u5F35\u724C"
   E: "Clairvoyance Potion \u2192 Peek at deck's 1st and 2nd card"
   K: "\uD22C\uC2DC \uBB3C\uC57D \u2192 \uB371\uC758 1\uBC88\uC9F8, 2\uBC88\uC9F8
     \uCE74\uB4DC \uD655\uC778"
@@ -25281,7 +25277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u4E00\u6642\u505C\u6B62"
   C_1: "\u6682\u505C"
-  C_2: "\u6682\u505C"
+  C_2: "\u66AB\u505C"
   E: PAUSE
   K: "\uC77C\uC2DC\uC815\uC9C0"
   isTyped: 0

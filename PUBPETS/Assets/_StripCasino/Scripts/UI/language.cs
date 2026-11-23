@@ -1,70 +1,85 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class language : MonoBehaviour
 {
-
-    Text Text;
-
+    public static event Action Changed;
 
     public string J;
     public string C_1;
     public string C_2;
     public string E;
     public string K;
+    public bool isTyped = false;
+
+    private Text targetText;
+    private Coroutine typing;
+
+    public static void SetLanguage(int index)
+    {
+        if (index < 0 || index > 4 || PlayerPrefs.GetInt("language") == index)
+            return;
+
+        PlayerPrefs.SetInt("language", index);
+        PlayerPrefs.Save();
+        Changed?.Invoke();
+    }
 
     public void OnEnable()
     {
-        Text=GetComponent<Text>();
+        targetText = GetComponent<Text>();
+        Changed += RefreshImmediately;
 
-        string fullText = ""; // 存储要显示的完整文本
-        // 根据保存的语言偏好设置文本
-        switch (PlayerPrefs.GetInt("language"))
-        {
-            case 0:
-                fullText = J;
-                break;
-            case 1:
-                fullText = C_1;
-                break;
-            case 2:
-                fullText = C_2;
-                break;
-            case 3:
-                fullText = E;
-                break;
-            case 4:
-                fullText = K;
-                break;
-            default:
-                fullText = E;  // 默认英文
-                break;
-        }
-
+        string text = GetLocalizedText();
         if (isTyped)
-        {
-            StartCoroutine(ShowText(fullText));  // 开始逐字显示文本
-        }
-        else 
-        {
-            Text.text = fullText.ToString();//直接显示
-        }
-       
+            typing = StartCoroutine(ShowText(text));
+        else
+            targetText.text = text;
     }
 
-    public bool isTyped = false;//是否需要这种打字效果
-    float delay = 0.05f;   // 每个字的显示延迟时间
-
-    IEnumerator ShowText(string textToShow)
+    private void OnDisable()
     {
-        Text.text = "";  // 先清空文本
-        // 逐字显示
-        for (int i = 0; i <= textToShow.Length; i++)
+        Changed -= RefreshImmediately;
+        StopTyping();
+    }
+
+    private void RefreshImmediately()
+    {
+        StopTyping();
+        targetText.text = GetLocalizedText();
+    }
+
+    private void StopTyping()
+    {
+        if (typing == null)
+            return;
+
+        StopCoroutine(typing);
+        typing = null;
+    }
+
+    private string GetLocalizedText()
+    {
+        switch (PlayerPrefs.GetInt("language"))
         {
-            Text.text = textToShow.Substring(0, i);
-            yield return new WaitForSeconds(delay);
+            case 0: return J;
+            case 1: return C_1;
+            case 2: return C_2;
+            case 4: return K;
+            default: return E;
         }
+    }
+
+    private IEnumerator ShowText(string text)
+    {
+        for (int length = 0; length <= text.Length; length++)
+        {
+            targetText.text = text.Substring(0, length);
+            yield return new WaitForSeconds(0.05f);
+        }
+
+        typing = null;
     }
 }

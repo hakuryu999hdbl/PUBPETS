@@ -16,6 +16,7 @@ public class SaveData
     public int aliceProgress;
 
     public int DayCount;      // 当前经营天数
+    public bool TavernNightCompleted;
     public bool HasCleared;   // 是否已经通关
     public bool IsClosed; //是否保持不经营
 

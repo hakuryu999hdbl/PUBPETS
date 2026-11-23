@@ -66,12 +66,7 @@ namespace Blackjack_Game
 
                     GetResolutionIndex_Text();//设置屏幕分辨率文字
 
-                    if (PlayerPrefs.GetInt("Setting_AllowBackgroundRunning") == 0)
-                    {
-                        isAllowedBackgroundRunning = true; // 允许
-
-                    }//检测允许游戏在后台运行
-
+                    isAllowedBackgroundRunning = PlayerPrefs.GetInt("Setting_AllowBackgroundRunning") == 0;
                     AllowBackgroundRunning();
                 }
 
@@ -831,19 +826,19 @@ namespace Blackjack_Game
             if (PlayerPrefs.HasKey("SE_Volume"))
             {
                 float v = PlayerPrefs.GetFloat("SE_Volume");
-                audioMixer.SetFloat("MainVolume", v);
+                audioMixer.SetFloat("MainVolume", GetMixerVolume(v, slider_SE != null ? slider_SE.minValue : -20f));
                 Debug.Log("读取到SE音量: " + v);
             }
             if (PlayerPrefs.HasKey("BGM_Volume"))
             {
                 float v = PlayerPrefs.GetFloat("BGM_Volume");
-                audioMixer_2.SetFloat("MainVolume_2", v);
+                audioMixer_2.SetFloat("MainVolume_2", GetMixerVolume(v, slider_BGM != null ? slider_BGM.minValue : -20f));
                 Debug.Log("读取到BGM音量: " + v);
             }
             if (PlayerPrefs.HasKey("Voice_Volume"))
             {
                 float v = PlayerPrefs.GetFloat("Voice_Volume");
-                audioMixer_3.SetFloat("MainVolume_3", v);
+                audioMixer_3.SetFloat("MainVolume_3", GetMixerVolume(v, slider_Voice != null ? slider_Voice.minValue : -20f));
                 Debug.Log("读取到Voice音量: " + v);
             }
 
@@ -1296,8 +1291,9 @@ namespace Blackjack_Game
         {
             AudioManager_2.SoundPlay(4);//手动SE音频替换
 
-            PlayerPrefs.SetInt("language", number);//0日语 1简体中文 2繁体中文 3英语 4韩语
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            language.SetLanguage(number);
+            if (isWaitingForKey)
+                RefreshKeybindPrompt();
         }
 
 
@@ -1459,29 +1455,34 @@ namespace Blackjack_Game
         public Slider slider_BGM;
         public Slider slider_Voice;
 
+        private static float GetMixerVolume(float value, float sliderMinimum)
+        {
+            return value <= sliderMinimum ? -80f : value;
+        }
+
         public void SetVolume(float value)
         {
-            audioMixer.SetFloat("MainVolume", value);
+            audioMixer.SetFloat("MainVolume", GetMixerVolume(value, slider_SE != null ? slider_SE.minValue : -20f));
             PlayerPrefs.SetFloat("SE_Volume", value);
         }
 
         public void SetVolume_2(float value)
         {
-            audioMixer_2.SetFloat("MainVolume_2", value);
+            audioMixer_2.SetFloat("MainVolume_2", GetMixerVolume(value, slider_BGM != null ? slider_BGM.minValue : -20f));
             PlayerPrefs.SetFloat("BGM_Volume", value);
         }
 
         public void SetVolume_3(float value)
         {
-            audioMixer_3.SetFloat("MainVolume_3", value);
+            audioMixer_3.SetFloat("MainVolume_3", GetMixerVolume(value, slider_Voice != null ? slider_Voice.minValue : -20f));
             PlayerPrefs.SetFloat("Voice_Volume", value);
         }
 
         public void SetMasterVolume(float value)
         {
-            audioMixer.SetFloat("MainVolume", value); // 确保在效果音混音器中存在名为MasterVolume的参数
-            audioMixer_2.SetFloat("MainVolume_2", value); // 确保在BGM混音器中存在名为MasterVolume的参数
-            audioMixer_3.SetFloat("MainVolume_3", value); // 确保在Voice混音器中存在名为MasterVolume的参数
+            audioMixer.SetFloat("MainVolume", GetMixerVolume(value, -20f)); // 确保在效果音混音器中存在名为MasterVolume的参数
+            audioMixer_2.SetFloat("MainVolume_2", GetMixerVolume(value, -20f)); // 确保在BGM混音器中存在名为MasterVolume的参数
+            audioMixer_3.SetFloat("MainVolume_3", GetMixerVolume(value, -20f)); // 确保在Voice混音器中存在名为MasterVolume的参数
 
             PlayerPrefs.SetFloat("SE_Volume", value);
             PlayerPrefs.SetFloat("BGM_Volume", value);
@@ -1608,31 +1609,7 @@ namespace Blackjack_Game
                 isWaitingForKey = true; // 开始等待按键输入
                 ButtonName = buttonName;//记住目前选中的按钮
 
-                //本地化按下显示
-                int languageIndex = PlayerPrefs.GetInt("language");
-                string pressKeyText = pressKeyTranslations[languageIndex];
-
-                switch (ButtonName)
-                {
-                    case "Hit":
-                        keybindText_Hit.text = pressKeyText; // 提示用户按下一个键             
-                        break;
-                    case "Stand":
-                        keybindText_Stand.text = pressKeyText; // 提示用户按下一个键               
-                        break;
-                    case "DoubleDown":
-                        keybindText_DoubleDown.text = pressKeyText; // 提示用户按下一个键
-                        break;
-                    case "Skip":
-                        keybindText_Skip.text = pressKeyText; // 提示用户按下一个键
-                        break;
-                    case "Confirm":
-                        keybindText_Confirm.text = pressKeyText; // 提示用户按下一个键
-                        break;
-                    case "Back":
-                        keybindText_Back.text = pressKeyText; // 提示用户按下一个键
-                        break;
-                }
+                RefreshKeybindPrompt();
 
             }
             else
@@ -1642,6 +1619,35 @@ namespace Blackjack_Game
 
 
         }//哪个键位需要输入
+
+        private void RefreshKeybindPrompt()
+        {
+            int languageIndex = PlayerPrefs.GetInt("language");
+            if (!pressKeyTranslations.TryGetValue(languageIndex, out string pressKeyText))
+                pressKeyText = pressKeyTranslations[3];
+
+            switch (ButtonName)
+            {
+                case "Hit":
+                    keybindText_Hit.text = pressKeyText; // 提示用户按下一个键             
+                    break;
+                case "Stand":
+                    keybindText_Stand.text = pressKeyText; // 提示用户按下一个键               
+                    break;
+                case "DoubleDown":
+                    keybindText_DoubleDown.text = pressKeyText; // 提示用户按下一个键
+                    break;
+                case "Skip":
+                    keybindText_Skip.text = pressKeyText; // 提示用户按下一个键
+                    break;
+                case "Confirm":
+                    keybindText_Confirm.text = pressKeyText; // 提示用户按下一个键
+                    break;
+                case "Back":
+                    keybindText_Back.text = pressKeyText; // 提示用户按下一个键
+                    break;
+            }
+        }
 
         void SetKeybind(KeyCode newKey)
         {
@@ -1763,7 +1769,7 @@ namespace Blackjack_Game
 
         public void OpenURL_Steam()
         {
-            Application.OpenURL("https://store.steampowered.com/");
+            Application.OpenURL("https://store.steampowered.com/app/4107690/");
         }
 
         public void OpenURL_Ci_en()
@@ -1812,12 +1818,13 @@ namespace Blackjack_Game
         void StartSetDisplayMode()
         {
             bool fullscreen = PlayerPrefs.GetInt("DisplayMode", 1) == 1;
-            int resIndex = PlayerPrefs.GetInt("ResolutionIndex", 2); // 默认1080p
+            int resIndex = GetSavedResolutionIndex();
 
             currentMode = fullscreen ? DisplayMode.Fullscreen : DisplayMode.Windowed;
 
             var res = supportedResolutions[resIndex];
             Screen.SetResolution(res.x, res.y, fullscreen);
+            RefreshDisplayModeUI();
 
         }//开始设置屏幕分辨率
 
@@ -1853,23 +1860,15 @@ namespace Blackjack_Game
             currentMode = fullscreen ? DisplayMode.Fullscreen : DisplayMode.Windowed;
 
             PlayerPrefs.SetInt("DisplayMode", fullscreen ? 1 : 0);
+            RefreshDisplayModeUI();
+        }
 
-
-
-            //修改显示
-            if (currentMode == DisplayMode.Fullscreen)
-            {
-                DisplayMode_1.SetActive(true);
-                DisplayMode_2.SetActive(false);
-            }
-            else
-            {
-                DisplayMode_1.SetActive(false);
-                DisplayMode_2.SetActive(true);
-            }
-
-
-        }//设置全屏或者窗口化
+        private void RefreshDisplayModeUI()
+        {
+            bool fullscreen = currentMode == DisplayMode.Fullscreen;
+            DisplayMode_1.SetActive(fullscreen);
+            DisplayMode_2.SetActive(!fullscreen);
+        }
 
         Vector2Int[] supportedResolutions =
 {
@@ -1932,12 +1931,33 @@ namespace Blackjack_Game
         public void GetResolutionIndex_Text()
         {
             //设置屏幕分辨率文字
-            int index = PlayerPrefs.GetInt("ResolutionIndex");
+            int index = GetSavedResolutionIndex();
             ResolutionsText.text = GetResolutionLabel(index).ToString();
 
         }//读取分辨率数字
 
 
+
+        private int GetSavedResolutionIndex()
+        {
+            const int unsetResolution = -1;
+            int savedIndex = PlayerPrefs.GetInt("ResolutionIndex", unsetResolution);
+            if (savedIndex >= 0 && savedIndex < supportedResolutions.Length)
+                return savedIndex;
+
+            int screenWidth = UnityEngine.Display.main.systemWidth;
+            int screenHeight = UnityEngine.Display.main.systemHeight;
+
+            // Presets are ordered from largest to smallest.
+            for (int index = 0; index < supportedResolutions.Length; index++)
+            {
+                Vector2Int resolution = supportedResolutions[index];
+                if (resolution.x <= screenWidth && resolution.y <= screenHeight)
+                    return index;
+            }
+
+            return supportedResolutions.Length - 1;
+        }
 
         string GetResolutionLabel(int index)
         {
@@ -2006,8 +2026,12 @@ namespace Blackjack_Game
 
             if (!data.HasCleared)
             {
-                data.DayCount++;
-                SaveManager.SaveGame(data);
+                if (data.DayCount <= 0 || data.TavernNightCompleted)
+                {
+                    data.DayCount = Mathf.Max(0, data.DayCount) + 1;
+                    data.TavernNightCompleted = false;
+                    SaveManager.SaveGame(data);
+                }
 
 
                 Debug.Log("当前天数：" + data.DayCount);
@@ -2917,9 +2941,21 @@ namespace Blackjack_Game
 
         public void ShopToBar()
         {
-            GameFlowData.nextAVGId = "StartWork_01";//开启经营AVG
+            StartNextTavernDay();
+        }
+
+        public void StartNextTavernDay()
+        {
+            SaveData data = SaveManager.LoadGame(GameFlowData.CurrentPlayer);
+            if (!data.HasCleared && data.DayCount > 0 && !data.TavernNightCompleted)
+            {
+                data.TavernNightCompleted = true;
+                SaveManager.SaveGame(data);
+            }
+
+            GameFlowData.nextAVGId = "StartWork_01";
             LoadingScene_Spine();
-        }//商店界面回到经营界面
+        }
 
         public void BarToShop()
         {

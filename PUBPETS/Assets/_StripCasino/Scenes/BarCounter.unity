@@ -781,10 +781,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1081857549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.71728516, y: -0.000061035156}
-  m_SizeDelta: {x: 91.3886, y: 29.719}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0.015201569, y: 0}
+  m_SizeDelta: {x: -2.4551, y: -2.3135}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &54983276
 MonoBehaviour:
@@ -806,12 +806,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9c7872de1d5c19c4fa5a3104c14bde5d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a10d6eb007924d18a49f3cc402ab7428, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0.551
+  m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -1585,15 +1585,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5372549, g: 0.23137255, b: 0.47843137, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 54cc4153dba78064eb7d7c07324c68b9, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: a10d6eb007924d18a49f3cc402ab7428, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4187,8 +4187,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   J: "\u52B9\u679C\u97F3"
-  C_1: "\u6548\u679C\u97F3"
-  C_2: "\u52B9\u679C\u97F3"
+  C_1: "\u97F3\u6548"
+  C_2: "\u97F3\u6548"
   E: Sound Effect
   K: "\uD6A8\uACFC\uC74C"
   isTyped: 0
@@ -4562,7 +4562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u7D99\u7D9A"
   C_1: "\u7EE7\u7EED"
-  C_2: "\u7EE7\u7EED"
+  C_2: "\u7E7C\u7E8C"
   E: Continue
   K: "\uACC4\uC18D\uD558\uAE30"
   isTyped: 0
@@ -6302,7 +6302,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 430752661}
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6409733, y: 1.6409733, z: 1.6409733}
   m_ConstrainProportionsScale: 0
@@ -6311,10 +6311,10 @@ RectTransform:
   - {fileID: 1548057678}
   - {fileID: 1366758157}
   m_Father: {fileID: 263224435}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 229, y: -0.9}
+  m_AnchoredPosition: {x: 491.55573, y: -0.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &430752663
@@ -14504,7 +14504,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 976144052}
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6409733, y: 1.6409733, z: 1.6409733}
   m_ConstrainProportionsScale: 0
@@ -14513,10 +14513,10 @@ RectTransform:
   - {fileID: 477527866}
   - {fileID: 1013502905}
   m_Father: {fileID: 1058502786}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 229, y: -0.9}
+  m_AnchoredPosition: {x: 491.55573, y: -0.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &976144054
@@ -16079,10 +16079,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1887908209}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.71728516, y: -0.000061035156}
-  m_SizeDelta: {x: 91.3886, y: 29.719}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -0.32040024, y: 0.035600662}
+  m_SizeDelta: {x: -3.2838, y: -3.0998}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1032526886
 MonoBehaviour:
@@ -16104,12 +16104,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9c7872de1d5c19c4fa5a3104c14bde5d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a10d6eb007924d18a49f3cc402ab7428, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0.551
+  m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -16985,15 +16985,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5372549, g: 0.23137255, b: 0.47843137, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 54cc4153dba78064eb7d7c07324c68b9, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: a10d6eb007924d18a49f3cc402ab7428, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -20539,7 +20539,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u4E00\u6642\u505C\u6B62"
   C_1: "\u6682\u505C"
-  C_2: "\u6682\u505C"
+  C_2: "\u66AB\u505C"
   E: PAUSE
   K: "\uC77C\uC2DC\uC815\uC9C0"
   isTyped: 0
@@ -21813,7 +21813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   J: "\u7D99\u7D9A"
   C_1: "\u7EE7\u7EED"
-  C_2: "\u7EE7\u7EED"
+  C_2: "\u7E7C\u7E8C"
   E: Continue
   K: "\uACC4\uC18D\uD558\uAE30"
   isTyped: 0
@@ -26716,7 +26716,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1661633368}
-  m_LocalRotation: {x: -0, y: -0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6409733, y: 1.6409733, z: 1.6409733}
   m_ConstrainProportionsScale: 0
@@ -26725,10 +26725,10 @@ RectTransform:
   - {fileID: 338855599}
   - {fileID: 979901710}
   m_Father: {fileID: 1517000001}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 229, y: -0.9}
+  m_AnchoredPosition: {x: 491.55573, y: -0.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1661633370
@@ -28918,10 +28918,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 93915935}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.71728516, y: -0.000061035156}
-  m_SizeDelta: {x: 91.3886, y: 29.719}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -0.3652, y: 0}
+  m_SizeDelta: {x: -3.7303, y: -3.6293}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1769115626
 MonoBehaviour:
@@ -28943,12 +28943,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9c7872de1d5c19c4fa5a3104c14bde5d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a10d6eb007924d18a49f3cc402ab7428, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0.551
+  m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -30673,15 +30673,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5377358, g: 0.23082057, b: 0.47864127, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 54cc4153dba78064eb7d7c07324c68b9, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: a10d6eb007924d18a49f3cc402ab7428, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

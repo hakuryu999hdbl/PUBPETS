@@ -29,10 +29,15 @@ namespace Blackjack_Game
         public GameObject Icon_All;//三人柱状图，用于没有存档不显示
 
         public GameObject X_Button;
-        // Start is called before the first frame update
-        void Start()
+        private void OnEnable()
         {
+            language.Changed += Refresh;
             Refresh();
+        }
+
+        private void OnDisable()
+        {
+            language.Changed -= Refresh;
         }
 
         public void Refresh()
@@ -118,6 +123,8 @@ namespace Blackjack_Game
 
 
 
+                dayText.gameObject.SetActive(true);
+                Icon_All.SetActive(true);
                 X_Button.SetActive(true);
             }
             else
@@ -130,7 +137,13 @@ namespace Blackjack_Game
 
 
 
+                dayText.text = string.Empty;
+                dayText.color = Color.white;
+                dayText.gameObject.SetActive(false);
                 thumbnail.sprite = defaultThumbnail;
+                FillImage_Anto.fillAmount = 0f;
+                FillImage_Hetty.fillAmount = 0f;
+                FillImage_Alice.fillAmount = 0f;
 
 
 

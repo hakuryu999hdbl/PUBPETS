@@ -32,13 +32,48 @@ namespace Blackjack_Game
         [Header("男主自定义名称带入")]
         public Text Me;
 
+        private RectTransform playerNamePlate;
+        private float defaultNamePlateWidth;
+        private float playerNamePlateWidth;
+
         void SetMyName()
         {
-            // 先加载存档数据
             SaveData data = SaveManager.LoadGame(GameFlowData.CurrentPlayer);
-
-
+            Me.supportRichText = false;
+            Me.horizontalOverflow = HorizontalWrapMode.Overflow;
             Me.text = data.saveName;
+
+            RectTransform nameText = Me.rectTransform;
+            playerNamePlate = (RectTransform)nameText.parent;
+            defaultNamePlateWidth = playerNamePlate.rect.width;
+
+            const float ornamentPadding = 23f;
+            const int minimumFontSize = 16;
+            Vector3 textScale = nameText.localScale;
+            float maximumWidth = defaultNamePlateWidth * 2.5f;
+            float preferredWidth = (Me.preferredWidth + 2f) * textScale.x;
+            playerNamePlateWidth = Mathf.Clamp(preferredWidth + ornamentPadding, defaultNamePlateWidth, maximumWidth);
+
+            float availableWidth = playerNamePlateWidth - ornamentPadding;
+            while (preferredWidth > availableWidth && Me.fontSize > minimumFontSize)
+            {
+                Me.fontSize--;
+                preferredWidth = (Me.preferredWidth + 2f) * textScale.x;
+            }
+
+            nameText.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Me.preferredWidth + 2f);
+            if (preferredWidth > availableWidth)
+            {
+                textScale.x *= availableWidth / preferredWidth;
+                nameText.localScale = textScale;
+            }
+        }
+
+        private void SetNamePlateWidth(float width)
+        {
+            float widthChange = width - playerNamePlate.rect.width;
+            playerNamePlate.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            playerNamePlate.anchoredPosition += Vector2.right * (widthChange * playerNamePlate.pivot.x);
         }
 
         [Header("这是哪个动画需要的对话")]
@@ -69,6 +104,7 @@ namespace Blackjack_Game
 
         [Header("自动播放")]
         public bool autoMode = false; // 是否自动播放
+        private Coroutine autoAdvance;
         public float autoDelay = 2f; // 每句之间的间隔秒数
         public GameObject Auto_On, Auto_Off, Auto_on, Auto_off;
 
@@ -98,7 +134,7 @@ namespace Blackjack_Game
                 Auto_off.SetActive(false);
             }
 
-            ShowText();//点击自动播放后自动连接下一句
+            ScheduleAutoAdvance();
 
         }//自动播放
 
@@ -1223,6 +1259,7 @@ namespace Blackjack_Game
             // 增加冷却锁：防止多点触控或超快连点
             if (Time.time - lastClickTime < clickCooldown) return;
             lastClickTime = Time.time;
+            CancelAutoAdvance();
 
 
             if (textFinished && !cancelTyping)
@@ -3229,6 +3266,7 @@ namespace Blackjack_Game
                 case "Me":
                     text.color = new Color(0.0f, 0.68f, 0.93f, 1.0f);//蓝色
                     CleanNameText();
+                    SetNamePlateWidth(playerNamePlateWidth);
                     NameObject[0].SetActive(true);
 
                     voiceSource.Stop();
@@ -3754,28 +3792,49 @@ namespace Blackjack_Game
             index++;
 
 
-            // ✅ 如果开启自动播放并且还有后续文本，就自动播放下一句
-            if (autoMode && index < textList.Count)
-            {
-                if (currentLineHasGirlVoice && voiceSource != null && voiceSource.clip != null)
-                {
-                    // 这句有女生语音：等语音播完再跳下一句
-                    yield return new WaitWhile(() => voiceSource.isPlaying);
-                }
-                else
-                {
-                    // 普通句子：固定等待2秒
-                    yield return new WaitForSeconds(autoDelay);
-                }
+            ScheduleAutoAdvance();
+        }
 
-                // 再次确认自动模式还开着，避免等待途中被用户手动关闭
-                if (autoMode)
-                    ShowText();
-            }
+        private void ScheduleAutoAdvance()
+        {
+            CancelAutoAdvance();
+            if (autoMode && textFinished && index > 0 && index < textList.Count)
+                autoAdvance = StartCoroutine(WaitForAutoAdvance());
+        }
+
+        private IEnumerator WaitForAutoAdvance()
+        {
+            if (currentLineHasGirlVoice && voiceSource != null && voiceSource.isPlaying)
+                yield return new WaitWhile(() => voiceSource != null && voiceSource.isPlaying);
+            else
+                yield return new WaitForSeconds(autoDelay);
+
+            while (Time.time - lastClickTime < clickCooldown)
+                yield return null;
+
+            autoAdvance = null;
+            ShowText();
+        }
+
+        private void OnDisable()
+        {
+            CancelAutoAdvance();
+        }
+
+        private void CancelAutoAdvance()
+        {
+            if (autoAdvance == null)
+                return;
+
+            StopCoroutine(autoAdvance);
+            autoAdvance = null;
         }
 
         public void CleanNameText()
         {
+            if (playerNamePlate != null)
+                SetNamePlateWidth(defaultNamePlateWidth);
+
             foreach (var nameObject in NameObject)
             {
                 nameObject.SetActive(false);
@@ -4972,8 +5031,7 @@ namespace Blackjack_Game
 
                 //商人不出现
                 case 10:
-                    GameFlowData.nextAVGId = "StartWork_01";//开启经营AVG
-                    uiManager.LoadingScene_Spine();
+                    uiManager.StartNextTavernDay();
                     break;
 
                 //商人出现
@@ -5820,8 +5878,7 @@ namespace Blackjack_Game
 
 
                 //开启第二天
-                GameFlowData.nextAVGId = "StartWork_01";//开启经营AVG
-                uiManager.LoadingScene_Spine();
+                uiManager.StartNextTavernDay();
             }
         }
 

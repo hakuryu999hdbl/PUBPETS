@@ -364,99 +364,58 @@ namespace Blackjack_Game
 
         public void EndGame()
         {
-            #region
-            // ======= 结果判定部分 =======
-            bool playerWon = false;
-            bool playerPush = false;
-
-            // 主手判定
-            if (!EvenMoneyAccepted)
-            {
-                bool dealerBlackjack = dealer.HasBlackjack();
-                bool playerBlackjack = player.HasBlackjack();
-                playerWon = player.Score > dealer.Score || dealer.IsBusted() || (playerBlackjack && !dealerBlackjack);
-                playerPush = player.Score == dealer.Score || (dealerBlackjack && playerBlackjack);
-                playerWon &= !player.hand.IsBust();
-            }
-
-            // Split 游戏中也赢算赢
-            if (player.IsSplitGame)
-            {
-                bool splitWin = player.SplitScore > dealer.Score || dealer.IsBusted();
-                splitWin &= !player.splitHand.IsBust();
-                playerWon |= splitWin;
-            }
-
-            // 平局也算赢
-            if (playerPush) playerWon = true;
-
-            // ✅ 设置最终结果
-            lastResult = playerWon ? PlayerResult.Win : PlayerResult.Lose;
-            #endregion
-
-
-            ChangeView();//一局游戏结束时触发哪些
+            ChangeView();
 
             print("Game Ended");
             ChangeGameState(GameState.OnRewards);
 
-            if (EvenMoneyGame)
-            {
-                if (EvenMoneyAccepted)
-                {
-                    ChipManager.SetWinningStack(StackType.Standard, true);
-                    player.hand.ShowOutCome(Outcome.Win);
-                }
-                else
-                {
-                    if (dealer.HasBlackjack())
-                        player.hand.IsPush(dealer.Score);
-                    else
-                        EvenMoneyAccepted = false;
-                }
-            }
+            bool dealerBlackjack = dealer.HasBlackjack();
+            bool playerBlackjack = player.HasBlackjack();
+            Outcome mainOutcome = EvenMoneyGame && EvenMoneyAccepted
+                ? Outcome.Win
+                : GetHandOutcome(player.Score);
+            SettleHand(player.hand, mainOutcome, StackType.Standard, StackType.Double);
 
             if (!EvenMoneyAccepted)
             {
-                bool dealerBlackjack = dealer.HasBlackjack();
-                bool playerBlackjack = player.HasBlackjack();
-                bool won = player.Score > dealer.Score || dealer.IsBusted() || playerBlackjack && !dealerBlackjack;
-                bool push = player.Score == dealer.Score || dealerBlackjack && playerBlackjack;
-                won &= !player.hand.IsBust();
-
-                ChipManager.SetWinningStack(StackType.Standard, won);
-                ChipManager.SetPushStack(StackType.Standard, push);
-                ChipManager.SetWinningStack(StackType.Double, won);
-                ChipManager.SetPushStack(StackType.Double, push);
                 ChipManager.SetWinningStack(StackType.Insurance, dealerBlackjack);
-
-                if (won)
-                {
-                    if (playerBlackjack && !push)
-                        ChipManager.SetBlackjackStack();
-                    else
-                        player.hand.ShowOutCome(Outcome.Win);
-                }
-                else if (!player.hand.IsPush(dealer.Score, dealerBlackjack))
-                    player.hand.ShowOutCome(Outcome.NoWin);
-
-                if (player.IsSplitGame)
-                {
-                    won = player.SplitScore > dealer.Score || dealer.Score > 21;
-                    won &= !player.splitHand.IsBust();
-
-                    ChipManager.SetWinningStack(StackType.Split, won);
-                    ChipManager.SetWinningStack(StackType.DoubleSplit, won);
-
-                    if (won)
-                        player.splitHand.ShowOutCome(Outcome.Win);
-                    else if (!player.splitHand.IsPush(dealer.Score, dealerBlackjack))
-                        player.splitHand.ShowOutCome(Outcome.NoWin);
-                }
+                if (mainOutcome == Outcome.Win && playerBlackjack)
+                    ChipManager.SetBlackjackStack();
             }
 
-            StartCoroutine(ResetTable());
+            bool damagesDealer = mainOutcome != Outcome.NoWin;
+            if (player.IsSplitGame)
+            {
+                Outcome splitOutcome = GetHandOutcome(player.SplitScore);
+                SettleHand(player.splitHand, splitOutcome, StackType.Split, StackType.DoubleSplit);
+                damagesDealer |= splitOutcome != Outcome.NoWin;
+            }
 
+            Invoke(damagesDealer ? nameof(OnPlayerWin) : nameof(OnPlayerLose), 2f);
+            StartCoroutine(ResetTable());
+        }
+
+        private Outcome GetHandOutcome(int score)
+        {
+            if (score > 21)
+                return Outcome.NoWin;
+
+            // Equal valid scores are a push, including 21 against a natural blackjack.
+            if (score == dealer.Score)
+                return Outcome.Push;
+
+            return dealer.IsBusted() || score > dealer.Score ? Outcome.Win : Outcome.NoWin;
+        }
+
+        private static void SettleHand(Hand hand, Outcome outcome, StackType standardStack, StackType doubleStack)
+        {
+            bool won = outcome == Outcome.Win;
+            bool push = outcome == Outcome.Push;
+            ChipManager.SetWinningStack(standardStack, won);
+            ChipManager.SetPushStack(standardStack, push);
+            ChipManager.SetWinningStack(doubleStack, won);
+            ChipManager.SetPushStack(doubleStack, push);
+            hand.ShowOutCome(outcome);
         }
 
         public void AcceptInsurance()
@@ -552,14 +511,6 @@ namespace Blackjack_Game
         public GameObject ChangeViewButon;
 
 
-        //玩家输/赢判断
-        public enum PlayerResult
-        {
-            None,
-            Win,
-            Lose
-        }
-        private PlayerResult lastResult = PlayerResult.None;
 
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -656,23 +607,6 @@ namespace Blackjack_Game
             TableAnim.SetInteger("ChangeColor", 1);//桌子强制变淡
 
 
-            #region 显示女荷官垃圾话
-            //Invoke("StartDialog", 2f);//显示女荷官垃圾话
-
-            switch (lastResult)
-            {
-                case PlayerResult.Win:
-                    Invoke("OnPlayerWin", 2f); // 显示赢的垃圾话
-                    break;
-                case PlayerResult.Lose:
-                    Invoke("OnPlayerLose", 2f); // 显示输的垃圾话
-                    break;
-                default:
-                    break;
-            }
-            lastResult = PlayerResult.None; // 重置状态
-
-            #endregion
 
 
             player.hand.CheatNumber = 0;//作弊點數清零
@@ -823,6 +757,7 @@ namespace Blackjack_Game
         #region
         [Header("客人列表")]
         public List<GameObject> Guests = new List<GameObject>();
+        [SerializeField] private GameObject antoOnlyGuest;
 
         // 隐藏所有游戏对象
         public void HideAllGuests()
@@ -843,10 +778,12 @@ namespace Blackjack_Game
 
             // 随机排序列表
             List<GameObject> shuffledGuests = new List<GameObject>(Guests);
+            if (currentDealer != DealerType.Anto)
+                shuffledGuests.Remove(antoOnlyGuest);
             Shuffle(shuffledGuests);
 
             // 取出要显示的游戏对象部分
-            List<GameObject> guestsToShow = shuffledGuests.GetRange(0, numberToShow);
+            List<GameObject> guestsToShow = shuffledGuests.GetRange(0, Mathf.Min(numberToShow, shuffledGuests.Count));
 
             // 逐个显示，每个间隔一秒
             foreach (var guest in guestsToShow)
@@ -1377,7 +1314,7 @@ namespace Blackjack_Game
                     case 1:
                         //占卜水晶
                         StartCoroutine(Item_ViewNextCard());//看牌堆下一张卡
-                        StartCoroutine(Item_ViewCard());//看女荷官的盖牌   
+                        Item_ViewCard();//看女荷官的盖牌   
                         StartCoroutine(Item_ViewSecondNextCard());//看牌堆下下张卡
 
                         switch (PlayerPrefs.GetInt("language"))
@@ -1389,7 +1326,7 @@ namespace Blackjack_Game
                                 Show(1, "查看盖牌和顶牌2张");
                                 break;
                             case 2: // 繁体中文
-                                Show(1, "查看蓋牌和頂牌2張");
+                                Show(1, "查看蓋牌與牌堆頂兩張牌");
                                 break;
                             case 3: // 英语
                                 Show(1, "Peek Hole + Top 2");
@@ -1415,7 +1352,7 @@ namespace Blackjack_Game
                         break;
                     case 3:
                         //魔眼石
-                        StartCoroutine(Item_ViewCard());//看女荷官的盖牌     
+                        Item_ViewCard();//看女荷官的盖牌     
                         StartCoroutine(Item_ViewNextCard());//看牌堆下一张卡
 
                         switch (PlayerPrefs.GetInt("language"))
@@ -1427,7 +1364,7 @@ namespace Blackjack_Game
                                 Show(3, "查看盖牌和顶牌1张");
                                 break;
                             case 2: // 繁体中文
-                                Show(3, "查看蓋牌和頂牌1張");
+                                Show(3, "查看蓋牌與牌堆頂一張牌");
                                 break;
                             case 3: // 英语
                                 Show(3, "Peek Hole + Top 1");
@@ -1483,7 +1420,7 @@ namespace Blackjack_Game
                                 Show(7, "查看顶牌2张");
                                 break;
                             case 2: // 繁体中文
-                                Show(7, "查看頂牌2張");
+                                Show(7, "查看牌堆頂兩張牌");
                                 break;
                             case 3: // 英语
                                 Show(7, "See Top 2 Cards");
@@ -1607,7 +1544,7 @@ namespace Blackjack_Game
                     case 1:
                         //占卜水晶
                         StartCoroutine(Item_ViewNextCard());//看牌堆下一张卡
-                        StartCoroutine(Item_ViewCard());//看女荷官的盖牌   
+                        Item_ViewCard();//看女荷官的盖牌   
                         StartCoroutine(Item_ViewSecondNextCard());//看牌堆下下张卡
 
                         switch (PlayerPrefs.GetInt("language"))
@@ -1619,7 +1556,7 @@ namespace Blackjack_Game
                                 Show(1, "查看盖牌和顶牌2张");
                                 break;
                             case 2: // 繁体中文
-                                Show(1, "查看蓋牌和頂牌2張");
+                                Show(1, "查看蓋牌與牌堆頂兩張牌");
                                 break;
                             case 3: // 英语
                                 Show(1, "Peek Hole + Top 2");
@@ -1643,7 +1580,7 @@ namespace Blackjack_Game
                         break;
                     case 3:
                         //魔眼石
-                        StartCoroutine(Item_ViewCard());//看女荷官的盖牌     
+                        Item_ViewCard();//看女荷官的盖牌     
                         StartCoroutine(Item_ViewNextCard());//看牌堆下一张卡
 
                         switch (PlayerPrefs.GetInt("language"))
@@ -1655,7 +1592,7 @@ namespace Blackjack_Game
                                 Show(3, "查看盖牌和顶牌1张");
                                 break;
                             case 2: // 繁体中文
-                                Show(3, "查看蓋牌和頂牌1張");
+                                Show(3, "查看蓋牌與牌堆頂一張牌");
                                 break;
                             case 3: // 英语
                                 Show(3, "Peek Hole + Top 1");
@@ -1708,7 +1645,7 @@ namespace Blackjack_Game
                                 Show(7, "查看顶牌2张");
                                 break;
                             case 2: // 繁体中文
-                                Show(7, "查看頂牌2張");
+                                Show(7, "查看牌堆頂兩張牌");
                                 break;
                             case 3: // 英语
                                 Show(7, "See Top 2 Cards");
@@ -1829,56 +1766,10 @@ namespace Blackjack_Game
 
 
 
-        public IEnumerator Item_ViewCard()
+        public void Item_ViewCard()
         {
-
-            //锁按钮再解锁
-            //_ui.DisableButtons();
-
-
-            dealer.ConcealCard();
-
-            CardData nextCard = dealer.hand.GetSecondCard().cardData;
-
-            //等待再结算
-            yield return new WaitForSeconds(1.5f);
-
-
+            PeekCard.mesh = dealer.hand.GetSecondCard().cardData.GetMesh();
             PeekCard.gameObject.SetActive(true);
-            PeekCard.mesh = nextCard.GetMesh();
-
-            //switch (PlayerPrefs.GetInt("language"))
-            //{
-            //    case 0:
-            //        // 日语
-            //        Show(3, "ディーラーの伏せ札を見る");
-            //        break;
-            //
-            //    case 1:
-            //        // 简体中文
-            //        Show(3, "查看庄家盖牌");
-            //        break;
-            //
-            //    case 2:
-            //        // 繁体中文
-            //        Show(3, "查看莊家蓋牌");
-            //        break;
-            //
-            //    case 3:
-            //        // 英语
-            //        Show(3, "Reveal Dealer's Hole Card");
-            //        break;
-            //
-            //    case 4:
-            //        // 韩语
-            //        Show(3, "딜러의 히든 카드 확인");
-            //        break;
-            //
-            //}
-
-
-            //Invoke(nameof(Unclock), 0.5f);
-
         }//看女荷官的盖牌
 
         [Header("展示牌")]
@@ -2556,7 +2447,7 @@ namespace Blackjack_Game
 
                 case 2:
                     // 繁体中文
-                    Show(2, "莊家強制變成玩家點數");
+                    Show(2, "結算時，玩家點數與荷官相同");
                     break;
 
                 case 3:
@@ -2650,7 +2541,7 @@ namespace Blackjack_Game
 
                 case 2:
                     // 繁体中文
-                    Show(15, "獲勝的話雙倍獎勵");
+                    Show(15, "結算時，本局派彩加倍");
                     break;
 
                 case 3:
@@ -3464,7 +3355,7 @@ namespace Blackjack_Game
                     break;
                 case 2:
                     // 繁体中文
-                    Dealer_Interrupt_Text.text = "使用物品";
+                    Dealer_Interrupt_Text.text = "使用道具";
                     break;
                 case 3:
                     // 英语
