@@ -27,6 +27,40 @@ namespace Blackjack_Game
             RandomiseDeck(); // << Randomize Deck
         }
 
+        // Player receives slots 0 and 2. Leave both dealer cards in place.
+        public void PrepareStrongOpening()
+        {
+            int roll = UnityEngine.Random.Range(0, 100);
+            int partner = roll < 20 ? 9 : roll < 60 ? 10 : 1; // 19, 20, Blackjack
+            if (!TryPrepareOpening(partner))
+            {
+                ShuffleNow();
+                TryPrepareOpening(partner);
+            }
+        }
+
+        private bool TryPrepareOpening(int partner)
+        {
+            if (cards.Count < 4) return false;
+            int ten = -1, other = -1;
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (i == 1 || i == 3) continue;
+                int value = cards[i].GetValue();
+                if (ten < 0 && value == 10) ten = i;
+                else if (other < 0 && value == partner) other = i;
+                if (ten < 0 || other < 0) continue;
+
+                if (UnityEngine.Random.Range(0, 2) == 0)
+                    (ten, other) = (other, ten);
+                (cards[0], cards[ten]) = (cards[ten], cards[0]);
+                if (other == 0) other = ten;
+                (cards[2], cards[other]) = (cards[other], cards[2]);
+                return true;
+            }
+            return false;
+        }
+
         public CardData GetCard()
         {
             CardData card = cards[0];

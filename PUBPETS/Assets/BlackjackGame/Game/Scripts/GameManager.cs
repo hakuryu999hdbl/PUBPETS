@@ -29,6 +29,8 @@ namespace Blackjack_Game
 
         [Space] public int deckCount = 6;
         private CardDeck Deck;
+        private BlackjackMode mode;
+        private bool assistActive;
 
         public GameState State = GameState.OnIdle;
         public static bool GameActive = false;
@@ -48,6 +50,7 @@ namespace Blackjack_Game
                 _Instance = this;
 
             Deck = new CardDeck(deckCount);
+            mode = BlackjackSettings.Mode;
         }
 
         private void OnEnable()
@@ -67,7 +70,6 @@ namespace Blackjack_Game
 
             // 一旦正式开始赌局，隐藏暂停和离开
             SetMatchUIVisible(false);
-
 
 
             if (State == GameState.OnIdle)
@@ -217,6 +219,9 @@ namespace Blackjack_Game
         private IEnumerator InitialDeal()
         {
             ChangeGameState(GameState.OnDealing);
+            if (assistActive)
+                Deck.PrepareStrongOpening();
+
             for (int i = 0; i < 2; i++)
             {
                 DealQueue.DealCard(player.DealCard(Deck.GetCard()));
@@ -280,7 +285,9 @@ namespace Blackjack_Game
         public static void SetPlayer(Player player)
         {
             _Instance.player = player;
-            _Instance.ChangeGameState(GameState.OnIdle);
+            // Player.Start and GameManager.Start can run in either order.
+            if (_Instance.mode != BlackjackMode.AutoWin)
+                _Instance.ChangeGameState(GameState.OnIdle);
         }
 
         public void CheckStatus()
@@ -390,6 +397,9 @@ namespace Blackjack_Game
                 SettleHand(player.splitHand, splitOutcome, StackType.Split, StackType.DoubleSplit);
                 damagesDealer |= splitOutcome != Outcome.NoWin;
             }
+
+            if (!damagesDealer && mode == BlackjackMode.BetterCards)
+                assistActive = true;
 
             Invoke(damagesDealer ? nameof(OnPlayerWin) : nameof(OnPlayerLose), 2f);
             StartCoroutine(ResetTable());
@@ -2859,13 +2869,23 @@ namespace Blackjack_Game
 
             maxHealth = Progress * 500;
 
-            currentHealth = maxHealth;
+            currentHealth = mode == BlackjackMode.AutoWin ? 0 : maxHealth;
             //UpdateFill();
 
             displayHealth = currentHealth;
             ghostHealth = currentHealth;
             UpdateAllBarsImmediate();
 
+            if (mode == BlackjackMode.AutoWin)
+            {
+                GameActive = false;
+                ChangeGameState(GameState.OnRewards);
+                _ui.DisableButtons();
+                _ui.ShowChips(false);
+                SetMatchUIVisible(false);
+                ShowWINButton();
+                return;
+            }
 
 
             Invoke("StartMatch", 1f); // 开局时显示女荷官垃圾话
@@ -3786,10 +3806,7 @@ namespace Blackjack_Game
             if (LeaveButton != null)
                 LeaveButton.SetActive(visible);
         }//我刚才又发现了，如果赌局开始，玩家退出，那么还是会产生（下一次进来就会赌注上限混乱）的问题  一旦赌局开始就把暂停菜单和离开按钮去掉，直到赌局结束
-
-
-
-        public void Exit_CleanTable() 
+        public void Exit_CleanTable()
         {
             // 赌局开始后不允许退出清桌
             //if (GameActive || State != GameState.OnIdle)
@@ -3797,7 +3814,6 @@ namespace Blackjack_Game
             //    Debug.Log("赌局已开始，禁止退出清桌");
             //    return;
             //}
-
 
 
             // 1. 如果桌上还有未结算下注，先退钱

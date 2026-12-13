@@ -29,6 +29,7 @@ namespace Blackjack_Game
             Scene currentScene = SceneManager.GetActiveScene(); // 获取当前场景
             if (currentScene.name == "Lobby")
             {
+                RefreshBlackjackMode();
                 OnTabClick("System");//主菜单的设置中预先设置为系统版面
 
                 allKeyCodes = (KeyCode[])Enum.GetValues(typeof(KeyCode));//键位设置
@@ -908,6 +909,21 @@ namespace Blackjack_Game
         public Image Title_Setting_System, Title_Setting_Audio, Title_Setting_Display, Title_Setting_Operation;
         public Sprite Bar_Show, Bar_Hidden;
         public GameObject System, Audio, Display, Operation;
+        [SerializeField] private GameObject[] blackjackModeChecks;
+
+        public void SetBlackjackMode(int index)
+        {
+            if (index < 0 || index > (int)BlackjackMode.Normal) return;
+            BlackjackSettings.Mode = (BlackjackMode)index;
+            RefreshBlackjackMode();
+        }
+
+        private void RefreshBlackjackMode()
+        {
+            int selected = (int)BlackjackSettings.Mode;
+            for (int i = 0; i < blackjackModeChecks.Length; i++)
+                blackjackModeChecks[i].SetActive(i == selected);
+        }
 
         // Method to call when a tab is clicked
         public void OnTabClick(string tabName)
