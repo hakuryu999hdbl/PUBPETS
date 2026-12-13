@@ -2038,18 +2038,10 @@ namespace Blackjack_Game
         public Text Day;
         void OnEnterTavern()
         {
-            SaveData data = SaveManager.LoadGame(GameFlowData.CurrentPlayer);
+            SaveData data = SaveManager.EnterTavern(GameFlowData.CurrentPlayer);
 
             if (!data.HasCleared)
             {
-                if (data.DayCount <= 0 || data.TavernNightCompleted)
-                {
-                    data.DayCount = Mathf.Max(0, data.DayCount) + 1;
-                    data.TavernNightCompleted = false;
-                    SaveManager.SaveGame(data);
-                }
-
-
                 Debug.Log("当前天数：" + data.DayCount);
 
                 //显示现在是第X天

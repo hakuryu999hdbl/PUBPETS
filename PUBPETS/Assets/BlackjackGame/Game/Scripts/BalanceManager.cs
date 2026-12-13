@@ -36,8 +36,18 @@ namespace Blackjack_Game
 
         public static void ChangeBalance(float value)
         {
+            ApplyBalanceChange(value, false);
+        }
 
-            if (value > 0 && GameManager.GameActive)//只有游戲中活得籌碼才可以改變生命值
+        public static void CreditTavernIncome(float value)
+        {
+            if (value > 0)
+                ApplyBalanceChange(value, true);
+        }
+
+        private static void ApplyBalanceChange(float value, bool tavernIncome)
+        {
+            if (!tavernIncome && value > 0 && GameManager.GameActive)//只有游戲中活得籌碼才可以改變生命值
             {
                 GameManager.ChangeHealth(-value,true);
             }
@@ -51,6 +61,9 @@ namespace Blackjack_Game
             // ✅ 写入 SaveSystem 的存档中
             SaveData data = SaveManager.LoadGame(GameFlowData.CurrentPlayer);
             data.balance = _Instance.balance;
+            // 收入与换日标记一起存档。多笔收入和正常结束一天共用同一标记。
+            if (tavernIncome && !data.HasCleared)
+                data.TavernNightCompleted = true;
             SaveManager.SaveGame(data);
             //PlayerPrefs.SetFloat("BalanceKey", _Instance.balance);【Json存档修改】
 

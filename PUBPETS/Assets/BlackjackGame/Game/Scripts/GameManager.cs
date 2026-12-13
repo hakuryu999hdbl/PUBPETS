@@ -674,7 +674,7 @@ namespace Blackjack_Game
             ChipBox.SetInteger("Situation", 0);//筹码出现
 
 
-            if (Progress > 6)//123456关女荷官不会恢复爱心
+            if (HeartRecoveryEnabled && Progress > 6)
             {
                 //不同的女荷官反击时恢复的爱心不同
                 switch (currentDealer)
@@ -2777,7 +2777,6 @@ namespace Blackjack_Game
 
                     //女荷官反制槽
                     int antoHearts = GetAntoHearts(Progress);
-                    maxCounter = 3;   // 安托上限
                     Init(antoHearts);
 
 
@@ -2811,7 +2810,6 @@ namespace Blackjack_Game
 
                     //女荷官反制槽
                     int hettyHearts = GetHettyHearts(Progress);
-                    maxCounter = 2;   // 赫蒂上限
                     Init(hettyHearts);
 
 
@@ -2844,7 +2842,6 @@ namespace Blackjack_Game
 
                     //女荷官反制槽
                     int aliceHearts = GetAliceHearts(Progress);
-                    maxCounter = 4;   // 爱丽丝上限
                     Init(aliceHearts);
 
 
@@ -2867,7 +2864,8 @@ namespace Blackjack_Game
             //LimitBetPlate._Instance.max = LimitPlace;
             //LimitBetPlate.SetLimit(1, LimitPlace);
 
-            maxHealth = Progress * 500;
+            // 满注普通胜利扣 2 倍下注额，Blackjack 扣 2.5 倍。
+            maxHealth = Progress * 250;
 
             currentHealth = mode == BlackjackMode.AutoWin ? 0 : maxHealth;
             //UpdateFill();
@@ -2897,23 +2895,22 @@ namespace Blackjack_Game
         int GetAntoHearts(int p)
         {
             if (p <= 3) return 0;
-            if (p <= 6) return 2;
-            if (p <= 9) return 3;
-            return 5;
+            if (p <= 6) return 1;
+            if (p <= 9) return 2;
+            return 3;
         }
         int GetHettyHearts(int p)
+        {
+            if (p <= 3) return 0;
+            if (p <= 9) return 1;
+            return 2;
+        }
+        int GetAliceHearts(int p)
         {
             if (p <= 3) return 0;
             if (p <= 6) return 1;
             if (p <= 9) return 2;
             return 3;
-        }
-        int GetAliceHearts(int p)
-        {
-            if (p <= 3) return 0;
-            if (p <= 6) return 3;
-            if (p <= 9) return 5;
-            return 7;
         }
 
 
@@ -3205,6 +3202,8 @@ namespace Blackjack_Game
 
         private List<GameObject> hearts = new List<GameObject>();
 
+        // 暂停局内恢复，开局仍按关卡初始化爱心。
+        private static readonly bool HeartRecoveryEnabled = false;
         private int currentCounter;
         private int maxCounter = 7;   // 默认7颗爱心
 
@@ -3260,7 +3259,7 @@ namespace Blackjack_Game
         //增加X颗爱心
         public void AddCounter(int amount)
         {
-            if (amount <= 0) return;
+            if (!HeartRecoveryEnabled || amount <= 0) return;
 
             int oldValue = currentCounter;
 
@@ -3285,6 +3284,7 @@ namespace Blackjack_Game
         // 重置
         public void ResetCounter()
         {
+            if (!HeartRecoveryEnabled) return;
             currentCounter = maxCounter;
 
             for (int i = 0; i < hearts.Count; i++)

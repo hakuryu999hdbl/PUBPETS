@@ -22,7 +22,7 @@ namespace Blackjack_Game
         {
 
 
-            SaveData data = SaveManager.LoadGame(GameFlowData.CurrentPlayer);
+            SaveData data = SaveManager.EnterTavern(GameFlowData.CurrentPlayer);
             if (data.IsClosed)
             {
                 //不经营状态
@@ -620,7 +620,7 @@ namespace Blackjack_Game
                 reward = Random.Range(baseMin + stepBonus, baseMax + stepBonus + 1);
             }
 
-            BalanceManager.ChangeBalance(reward);
+            BalanceManager.CreditTavernIncome(reward);
             AddGuest(reward);//营收记录
             startText.gameObject.SetActive(true);
             startText.text = reward.ToString();//营收数字显示
@@ -733,7 +733,11 @@ namespace Blackjack_Game
         private bool timeRunning = false;
         void Update()
         {
-            if (!timeRunning) return;
+            if (!timeRunning)
+            {
+                KeyBoard(); // 最后一份材料触发调酒动画后，仍要结束按键高亮。
+                return;
+            }
 
             currentTime -= Time.deltaTime;
             currentTime = Mathf.Clamp(currentTime, 0, totalTime);
@@ -1031,7 +1035,7 @@ namespace Blackjack_Game
                 //dailyBonus = data.antoProgress * 50 + data.antoProgress * 50 + data.antoProgress * 50;
 
 
-                BalanceManager.ChangeBalance(dailyBonus);
+                BalanceManager.CreditTavernIncome(dailyBonus);
                 startText.gameObject.SetActive(true);
                 startText.text = dailyBonus.ToString();//营收数字显示
 
@@ -1093,58 +1097,65 @@ namespace Blackjack_Game
         /// </summary>
         #region
 
-        void KeyBoard()
+        [System.Serializable]
+        private class IngredientShortcut
         {
-             if (Input.GetKeyDown(KeyCode.Q))
-             {
-                OnClickIngredient("Wine_5");
-             }
-             if (Input.GetKeyDown(KeyCode.W))
-             {
-                OnClickIngredient("Wine_2");
-            }
-             if (Input.GetKeyDown(KeyCode.E))
-             {
-                OnClickIngredient("Wine_4");
-            }
-             if (Input.GetKeyDown(KeyCode.A))
-             {
-                OnClickIngredient("Wine_1");
+            public KeyCode key;
+            public Button button;
+
+            private bool highlighted;
+            private float highlightUntil;
+            private ColorBlock originalColors;
+
+            public void UpdateKey(bool canInput)
+            {
+                if (!button || !button.isActiveAndEnabled || !button.IsInteractable())
+                {
+                    Restore();
+                    return;
+                }
+
+                if (canInput && Input.GetKeyDown(key))
+                {
+                    if (!highlighted)
+                    {
+                        originalColors = button.colors;
+                        // 只临时改变普通和选中颜色，让 Unity 继续处理鼠标悬停、按下和移出。
+                        var colors = originalColors;
+                        colors.normalColor = colors.selectedColor = colors.highlightedColor;
+                        button.colors = colors;
+                        highlighted = true;
+                    }
+                    highlightUntil = Time.unscaledTime + originalColors.fadeDuration + 0.06f;
+                    button.onClick.Invoke();
+                }
+                else if (highlighted && (!canInput || !Input.GetKey(key)) && Time.unscaledTime >= highlightUntil)
+                {
+                    Restore();
+                }
             }
 
-            if (Input.GetKeyDown(KeyCode.S))
+            public void Restore()
             {
-                OnClickIngredient("Wine_3");
+                if (highlighted && button)
+                    button.colors = originalColors;
+                highlighted = false;
             }
-            if (Input.GetKeyDown(KeyCode.D))
-            {
-                OnClickIngredient("Wine_6");
-            }
+        }
 
+        [SerializeField] private IngredientShortcut[] ingredientShortcuts = new IngredientShortcut[0];
 
+        private void KeyBoard()
+        {
+            bool canInput = timeRunning && !isMakingWine && Time.timeScale > 0f && Application.isFocused;
+            foreach (var shortcut in ingredientShortcuts)
+                shortcut.UpdateKey(canInput);
+        }
 
-            if (Input.GetKeyDown(KeyCode.U))
-            {
-                OnClickIngredient("Lemon");
-            }
-            if (Input.GetKeyDown(KeyCode.I))
-            {
-                OnClickIngredient("Wine_7");
-            }
-            if (Input.GetKeyDown(KeyCode.J))
-            {
-                OnClickIngredient("Mint");
-            }
-            if (Input.GetKeyDown(KeyCode.K))
-            {
-                OnClickIngredient("Ice");
-            }
-
-            if (Input.GetKeyDown(KeyCode.L))
-            {
-                OnClickIngredient("Wine_8");
-            }
-
+        private void OnDisable()
+        {
+            foreach (var shortcut in ingredientShortcuts)
+                shortcut.Restore();
         }
         #endregion
 
