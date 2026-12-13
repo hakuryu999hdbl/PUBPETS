@@ -60,7 +60,7 @@ public class language : MonoBehaviour
         typing = null;
     }
 
-    private string GetLocalizedText()
+    public string GetLocalizedText()
     {
         switch (PlayerPrefs.GetInt("language"))
         {

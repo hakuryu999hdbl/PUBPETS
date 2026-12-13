@@ -110,6 +110,8 @@ namespace Blackjack_Game
 
         // 当前这句是否有女生语音（用于声音结束再下一句）
         private bool currentLineHasGirlVoice = false;
+        [SerializeField] private TextLogPanel textLog;
+        private AudioClip lineVoice;
 
 
         public void ToggleAutoMode()
@@ -1255,6 +1257,7 @@ namespace Blackjack_Game
 
         public void ShowText()
         {
+            if (textLog != null && textLog.IsOpen) return;
 
             // 增加冷却锁：防止多点触控或超快连点
             if (Time.time - lastClickTime < clickCooldown) return;
@@ -1319,7 +1322,9 @@ namespace Blackjack_Game
             //判断一整行的字符是
             Text text = textLabel;
             Text text_2 = textLabel_2;///////////////////////////////////////////
-            switch (textList[index].Trim().ToString())
+            lineVoice = null;
+            string cue = textList[index].Trim();
+            switch (cue)
             {
                 #region CG用
 
@@ -3776,6 +3781,9 @@ namespace Blackjack_Game
 
 
 
+            if (textLog != null && index < textList.Count)
+                textLog.Record(textList[index], NameObject, cue, lineVoice);
+
             int letter = 0;
             while (!cancelTyping && letter < textList[index].Length - 1)
             {
@@ -3809,7 +3817,7 @@ namespace Blackjack_Game
             else
                 yield return new WaitForSeconds(autoDelay);
 
-            while (Time.time - lastClickTime < clickCooldown)
+            while ((textLog != null && textLog.IsOpen) || Time.time - lastClickTime < clickCooldown)
                 yield return null;
 
             autoAdvance = null;
@@ -3818,6 +3826,7 @@ namespace Blackjack_Game
 
         private void OnDisable()
         {
+            if (textLog != null) textLog.Close();
             CancelAutoAdvance();
         }
 
@@ -4616,6 +4625,7 @@ namespace Blackjack_Game
 
             // 3) 播台词
             var clip = Playlist[VoiceIndex++];
+            lineVoice = clip;
             voiceSource.Stop();
             voiceSource.clip = clip;
             voiceSource.Play();
