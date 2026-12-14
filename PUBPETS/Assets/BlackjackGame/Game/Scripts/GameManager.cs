@@ -1112,7 +1112,7 @@ namespace Blackjack_Game
         [Header("使用物品")]
         public GameObject USE_Button;
         public GameObject Item_Panel;
-        int CurrentItem;
+        int CurrentItem = -1;
         public List<GameObject> List_Item_Light; // 使用List来存储多个物品选中
         public List<GameObject> List_Item_Introduce; // 使用List来存储多个物品介绍
 
@@ -1177,8 +1177,10 @@ namespace Blackjack_Game
 
         public void _UseItem()
         {
+            if (CurrentItem < 0) return;
+
             SaveData data = SaveManager.LoadGame(GameFlowData.CurrentPlayer);
-            int currentCount;  //削减物品数量
+            int currentCount = 0;  //削减物品数量
 
 
             DealerReaction reaction = GetDealerReaction(CurrentItem);
@@ -1756,6 +1758,14 @@ namespace Blackjack_Game
 
             itemManager.UpdateInventoryUI();
 
+            // 当前道具耗尽时，清除空格上的选中框和说明。
+            if (currentCount <= 0)
+            {
+                List_Item_Light[CurrentItem].SetActive(false);
+                List_Item_Introduce[CurrentItem].SetActive(false);
+                CurrentItem = -1;
+            }
+
             //隐藏使用按钮
             USE_Button.SetActive(false);
 
@@ -2122,7 +2132,7 @@ namespace Blackjack_Game
 
                 case 4:
                     // 韩语
-                    Show(13, "주가의 점수  +5");
+                    Show(13, "딜러 점수 +5");
                     break;
 
             }
@@ -2246,7 +2256,7 @@ namespace Blackjack_Game
 
                 case 4:
                     // 韩语
-                    Show(4, "딜러 점수 2배");
+                    Show(4, "플레이어 점수 2배");
                     break;
 
             }
@@ -2517,7 +2527,7 @@ namespace Blackjack_Game
 
                 case 4:
                     // 韩语
-                    Show(5, "플레이어 점수 강제 -" + SaveNumber);
+                    Show(5, "플레이어 점수 강제 감소" + SaveNumber);
                     break;
 
             }
@@ -3329,7 +3339,7 @@ namespace Blackjack_Game
                     break;
                 case 4:
                     // 韩语
-                    Dealer_Interrupt_Text.text = "반제 아이템";
+                    Dealer_Interrupt_Text.text = "카운터 아이템";
                     break;
 
             }
@@ -3584,7 +3594,7 @@ namespace Blackjack_Game
 
                 case 4:
                     // 韩语
-                    Dealer_Interrupt_Text.text = "체력을 회복했다";
+                    Dealer_Interrupt_Text.text = "체력 회복";
                     break;
 
             }
