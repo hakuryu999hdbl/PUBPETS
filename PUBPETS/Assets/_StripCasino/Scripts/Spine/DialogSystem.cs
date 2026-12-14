@@ -12,6 +12,29 @@ namespace Blackjack_Game
         public Text textLabel;
         public Text textLabel_2;
 
+        // 在逐字显示前按整句排版，避免显示过程中反复缩放。
+        private int cgDefaultFontSize;
+
+        private void FitCgSubtitle(string line)
+        {
+            if (!Black_Half_CG.activeSelf) return;
+
+            Text label = textLabel_2;
+            if (cgDefaultFontSize == 0) cgDefaultFontSize = label.fontSize;
+
+            Rect rect = label.GetPixelAdjustedRect();
+            var settings = label.GetGenerationSettings(new Vector2(rect.width, 0f));
+            var generator = label.cachedTextGeneratorForLayout;
+            int size = cgDefaultFontSize;
+            for (; size > 1; size--)
+            {
+                settings.fontSize = size;
+                float height = generator.GetPreferredHeight(line, settings) / label.pixelsPerUnit;
+                if (generator.lineCount <= 3 && height <= rect.height) break;
+            }
+            label.fontSize = size;
+        }
+
         public List<GameObject> NameObject = new List<GameObject>();
 
 
@@ -3784,6 +3807,7 @@ namespace Blackjack_Game
             if (textLog != null && index < textList.Count)
                 textLog.Record(textList[index], NameObject, cue, lineVoice);
 
+            FitCgSubtitle(textList[index]);
             int letter = 0;
             while (!cancelTyping && letter < textList[index].Length - 1)
             {

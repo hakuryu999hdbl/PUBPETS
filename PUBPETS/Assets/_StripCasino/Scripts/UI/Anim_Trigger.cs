@@ -29,6 +29,11 @@ public class Anim_Trigger : MonoBehaviour
     {
         AudioManager_2.SoundPlay(0);//手动SE音频替换,筹码放置
     }
+    public void UiSelectVoice()
+    {
+        AudioManager_2.PlayUiSelect();
+    }
+
     public void ButtonVoice()
     {
         AudioManager_2.SoundPlay(1);//手动SE音频替换，卡片声音

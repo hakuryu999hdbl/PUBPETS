@@ -19,6 +19,20 @@ using UnityEngine;
         }
 
 
+        private const double UiSelectCooldownSeconds = 0.1;
+        private double nextUiSelectTime = double.NegativeInfinity;
+
+        public static void PlayUiSelect()
+        {
+            if (_Instance == null) return;
+
+            double now = Time.unscaledTimeAsDouble;
+            if (now < _Instance.nextUiSelectTime) return;
+
+            _Instance.nextUiSelectTime = now + UiSelectCooldownSeconds;
+            SoundPlay(1);
+        }
+
         public static void SoundPlay(int iType)
         {
 
